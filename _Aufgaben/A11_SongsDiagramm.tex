@@ -29,8 +29,7 @@ Zeichne die \emphColB{Klassenkarten} der Tabellen \emphColB{Song} und \emphColB{
     \renewcommand{\umldrawcolor}{relColor}
     \renewcommand{\umltextcolor}{relColor}
     \begin{class}[text width=4.5cm]{SongInPlaylist}{5.5,-2.6}
-        \attribute{int song\_id}
-        \attribute{int playlist\_id}
+        \attribute{}
     \end{class}
     }
 
@@ -38,7 +37,7 @@ Zeichne die \emphColB{Klassenkarten} der Tabellen \emphColB{Song} und \emphColB{
     \draw[very thick, colA] 
         ([shift={(0,0.5)}]Song.east) to 
             node[pos=0.08, above=2pt]{m}
-            node[midway, above=2pt]{\emph{enthalten\_in}}
+            node[midway, above=2pt]{\emph{Song\_in\_Playlist}}
             node[pos=0.92, above=2pt]{n}
         ([shift={(0,0.5)}]Playlist.west);
 

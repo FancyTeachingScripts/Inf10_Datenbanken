@@ -7,9 +7,9 @@ Um zwei Tabellen, die eine m:n-Beziehung miteinander haben, zu joinen (also ihre
 
 \emphColA{Beispiel:}
 
-\emphColC{SELECT} Lehrkraft.*, Schulklasse.*\\
-\emphColC{FROM} Lehrkraft, Schulklasse, \emphColB{\LoesungLuecke{Lehrer\_unterricht\_Klasse}{10cm}}\\
-\emphColC{WHERE} \emphColB{Lehrer\_unterricht\_Klasse.lehrer} = \LoesungLuecke{Lehrkraft.kuerzel}{8cm} \\
-\emphColC{AND}  \emphColB{Lehrer\_unterricht\_Klasse.klasse} = \LoesungLuecke{Schulklasse.bezeichner}{8cm}
+\emphColC{SELECT} Lehrkraft.*, Schule.*\\
+\emphColC{FROM} Lehrkraft, Schule, \emphColB{\LoesungLuecke{lehrkraft\_an\_schule}{10cm}}\\
+\emphColC{WHERE} \emphColB{lehrkraft\_an\_schule.lehrkraft\_id} = \LoesungLuecke{Lehrkraft.id}{8cm} \\
+\emphColC{AND}  \emphColB{lehrkraft\_an\_schule.schule\_id} = \LoesungLuecke{Schule.id}{8cm}
 
 }

@@ -3,9 +3,9 @@
 \centering
 \begin{minipage}[t]{0.25\textwidth}
     \centering
-    \emph{Lehrer}\\\vspace{0.05cm}
+    \emph{Lehrkraft}\\\vspace{0.05cm}
     \begin{tabular}{c|c}
-        id & kuerzel \\\hline
+        id & name \\\hline
         1 & Her \\
         2 & Gra \\
     \end{tabular}
@@ -13,9 +13,9 @@
 \hfill
 \begin{minipage}[t]{0.45\textwidth}
     \centering
-    \emph{lehrer\_an\_schule}\\\vspace{0.05cm}
+    \emph{lehrkraft\_an\_schule}\\\vspace{0.05cm}
     \begin{tabular}{c|c}
-        lehrer & schule \\\hline
+        lehrkraft\_id & schule\_id \\\hline
         1 & MTG \\
         2 & Dante \\
         2 & MTG \\
@@ -36,7 +36,7 @@
 \emphColB{Ergebnistabelle des Kreuzprodukts:}\\\vspace{0.05cm}
 {\small
 \begin{tabular}{c|c|c|c|c|c}
-    id & kuerzel & lehrer & schule & id & ort \\\hline
+    id & name & lehrkraft\_id & schule\_id & id & ort \\\hline
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColC{MTG}          & \emphColC{MTG}          & Haidh. \\
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColor{red}{MTG}   & \emphColor{red}{Dante}  & Sendl. \\
     \emphColor{red}{1}  & Her & \emphColor{red}{2}  & \emphColor{red}{Dante} & \emphColor{red}{MTG}    & Haidh. \\
@@ -57,9 +57,9 @@ insgesamt 2 x 3 x 2 = 12 Zeilen
 \centering
 \begin{minipage}[t]{0.25\textwidth}
     \centering
-    \emph{Lehrer}\\\vspace{0.05cm}
+    \emph{Lehrkraft}\\\vspace{0.05cm}
     \begin{tabular}{c|c}
-        id & kuerzel \\\hline
+        id & name \\\hline
         1 & Her \\
         2 & Gra \\
     \end{tabular}
@@ -67,9 +67,9 @@ insgesamt 2 x 3 x 2 = 12 Zeilen
 \hfill
 \begin{minipage}[t]{0.45\textwidth}
     \centering
-    \emph{lehrer\_an\_schule}\\\vspace{0.05cm}
+    \emph{lehrkraft\_an\_schule}\\\vspace{0.05cm}
     \begin{tabular}{c|c}
-        lehrer & schule \\\hline
+        lehrkraft\_id & schule\_id \\\hline
         1 & MTG \\
         2 & Dante \\
         2 & MTG \\
@@ -89,19 +89,19 @@ insgesamt 2 x 3 x 2 = 12 Zeilen
 \vspace{0.3cm}
 \emph{2 Spaltenpaare müssen zusammenpassen! $\Rightarrow$ Doppel-Join}\\\vspace{0.1cm}
 
-    \emphColB{SELECT * \\FROM Lehrer, lehrer\_an\_schule, Schule}\\
-    \emphColor{teal}{WHERE Lehrer.id = lehrer\_an\_schule.lehrer} \\
-    \emphColC{AND lehrer\_an\_schule.schule = Schule.id}
+    \emphColB{SELECT * \\FROM Lehrkraft, lehrkraft\_an\_schule, Schule}\\
+    \emphColor{teal}{WHERE Lehrkraft.id = lehrkraft\_an\_schule.lehrkraft\_id} \\
+    \emphColC{AND lehrkraft\_an\_schule.schule\_id = Schule.id}
 
 \vspace{0.3cm}
 \emph{Ergebnistabelle des Doppel-Joins:}\\\vspace{0.1cm}
 \begin{tabular}{c|c|c|c|c|c}
-    id & kuerzel & lehrer & schule & id & ort \\\hline
+    id & name & lehrkraft\_id & schule\_id & id & ort \\\hline
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColC{MTG}   & \emphColC{MTG}   & Haidh. \\
     \emphColor{teal}{2} & Gra & \emphColor{teal}{2} & \emphColC{Dante} & \emphColC{Dante} & Sendl. \\
     \emphColor{teal}{2} & Gra & \emphColor{teal}{2} & \emphColC{MTG}   & \emphColC{MTG}   & Haidh. \\
 \end{tabular}\\
-nur noch 3 Zeilen -- genau die Zuordnungen aus lehrer\_an\_schule
+nur noch 3 Zeilen -- genau die Zuordnungen aus lehrkraft\_an\_schule
 }
 \else
 \Hefteintrag{1}{m:n Beispiel}{
@@ -109,9 +109,9 @@ nur noch 3 Zeilen -- genau die Zuordnungen aus lehrer\_an\_schule
 \centering
 \begin{minipage}[t]{0.25\textwidth}
     \centering
-    \emph{Lehrer}\\\vspace{0.1cm}
+    \emph{Lehrkraft}\\\vspace{0.1cm}
     \begin{tabular}{c|c}
-        id & kuerzel \\\hline
+        id & name \\\hline
         1 & Her \\
         2 & Gra \\
     \end{tabular}
@@ -119,9 +119,9 @@ nur noch 3 Zeilen -- genau die Zuordnungen aus lehrer\_an\_schule
 \hfill
 \begin{minipage}[t]{0.45\textwidth}
     \centering
-    \emph{lehrer\_an\_schule}\\\vspace{0.1cm}
+    \emph{lehrkraft\_an\_schule}\\\vspace{0.1cm}
     \begin{tabular}{c|c}
-        lehrer & schule \\\hline
+        lehrkraft\_id & schule\_id \\\hline
         1 & MTG \\
         2 & Dante \\
         2 & MTG \\
@@ -141,7 +141,7 @@ nur noch 3 Zeilen -- genau die Zuordnungen aus lehrer\_an\_schule
 \vspace{0.2cm}
 \emphColB{Ergebnistabelle des Kreuzprodukts:}\\\vspace{0.1cm}
 \begin{tabular}{c|c|c|c|c|c}
-    id & kuerzel & lehrer & schule & id & ort \\\hline
+    id & name & lehrkraft\_id & schule\_id & id & ort \\\hline
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColC{MTG}          & \emphColC{MTG}          & Haidh. \\
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColor{red}{MTG}   & \emphColor{red}{Dante}  & Sendl. \\
     \emphColor{red}{1}  & Her & \emphColor{red}{2}  & \emphColor{red}{Dante} & \emphColor{red}{MTG}    & Haidh. \\
@@ -160,19 +160,19 @@ insgesamt 2 x 3 x 2 = 12 Zeilen
 \vspace{0.3cm}
 \emph{2 Spaltenpaare müssen zusammenpassen! $\Rightarrow$ Doppel-Join}\\\vspace{0.1cm}
 
-    \emphColB{SELECT * \\FROM Lehrer, lehrer\_an\_schule, Schule}\\
-    \emphColor{teal}{WHERE Lehrer.id = lehrer\_an\_schule.lehrer} \\
-    \emphColC{AND lehrer\_an\_schule.schule = Schule.id}
+    \emphColB{SELECT * \\FROM Lehrkraft, lehrkraft\_an\_schule, Schule}\\
+    \emphColor{teal}{WHERE Lehrkraft.id = lehrkraft\_an\_schule.lehrkraft\_id} \\
+    \emphColC{AND lehrkraft\_an\_schule.schule\_id = Schule.id}
 
 \vspace{0.3cm}
 \emph{Ergebnistabelle des Doppel-Joins:}\\\vspace{0.1cm}
 \begin{tabular}{c|c|c|c|c|c}
-    id & kuerzel & lehrer & schule & id & ort \\\hline
+    id & name & lehrkraft\_id & schule\_id & id & ort \\\hline
     \emphColor{teal}{1} & Her & \emphColor{teal}{1} & \emphColC{MTG}   & \emphColC{MTG}   & Haidh. \\
     \emphColor{teal}{2} & Gra & \emphColor{teal}{2} & \emphColC{Dante} & \emphColC{Dante} & Sendl. \\
     \emphColor{teal}{2} & Gra & \emphColor{teal}{2} & \emphColC{MTG}   & \emphColC{MTG}   & Haidh. \\
 \end{tabular}\\
-nur noch 3 Zeilen -- genau die Zuordnungen aus lehrer\_an\_schule
+nur noch 3 Zeilen -- genau die Zuordnungen aus lehrkraft\_an\_schule
 
 }
 \fi
