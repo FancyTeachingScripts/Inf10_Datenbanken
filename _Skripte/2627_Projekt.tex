@@ -1,0 +1,37 @@
+\Testart{Projektarbeit}
+
+
+% #1: Lsg Val
+% #2: width
+% #3 input text color
+\newcommand{\ValOrInputField}[3]{
+\ifloesung #1 \else \TextField[width=#2,bordercolor={},backgroundcolor={}, borderwidth=0pt, color=#3, align=1]{} \fi
+}
+
+
+
+\Klasse{10\ValOrInputField{}{0.5cm}{colB}\\}
+
+\Fach{Informatik}
+\Titel{Datenbanken}
+
+% Termine: zwei Daten = Stunde Kurs 1/Kurs 2 (Abgabe am Vortag 23:59 Uhr)
+\newcommand{\DStart}{\ValOrInputField{02./03.12.2026}{2.6cm}{colB}}
+\newcommand{\DTitel}{\ValOrInputField{09./10.12.2026}{2.6cm}{colB}}
+\newcommand{\DLastenheft}{\ValOrInputField{So 20.12.2026, 23:59 Uhr}{2.6cm}{colB}}
+\newcommand{\DAbstimmung}{\ValOrInputField{21.--22.12.2026}{2.6cm}{colB}}
+\newcommand{\DZuweisung}{\ValOrInputField{23.12.2026}{2.6cm}{colB}}
+\newcommand{\DPflichtenheft}{\ValOrInputField{27./28.01.2027}{2.6cm}{colB}}
+\newcommand{\DDatenbank}{\ValOrInputField{03./04.03.2027}{2.6cm}{colB}}
+\newcommand{\DTest}{\ValOrInputField{10./11.03.2027}{2.6cm}{colB}}
+\newcommand{\DAbschluss}{\ValOrInputField{10./11.03.2027}{2.6cm}{colB}}
+\newcommand{\DDoku}{\ValOrInputField{Fr 19.03.2027, 23:59 Uhr}{2.6cm}{colB}}
+\newcommand{\DZeitraum}{\ValOrInputField{02.12.2026 bis 19.03.2027}{2.6cm}{colB}}
+
+\renewcommand{\Content}{
+
+    \mysession{Stunde 1}{
+        \input{_Aufgaben/P02_Datenbankprojekt}
+        \dbprojekt
+    }
+}
