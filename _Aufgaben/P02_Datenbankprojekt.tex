@@ -1,56 +1,65 @@
 % Termine werden vom Skript als Makros definiert (mehr als 9 Termine):
 %   \DStart:        Start Anforderungsanalyse
-%   \DTitel:        Abgabe Projekttitel
 %   \DLastenheft:   Abgabe Lastenheft
 %   \DAbstimmung:   Zeitraum Abstimmung
 %   \DZuweisung:    Veröffentlichung Zuordnung Lastenheft/4er-Teams
-%   \DPflichtenheft: Abgabe Pflichtenheft + Zwischenpräsentation
+%   \DPflichtenheft: Abgabe Pflichtenheft + Folien Zwischenpräsentation
+%   \DZwischenPraesi: Termin Zwischenpräsentation
 %   \DDatenbank:    Abgabe Datenbank
 %   \DTest:         Abgabe Testprotokoll
-%   \DAbschluss:    Abschlusspräsentation
+%   \DAbschluss:    Abgabe Folien Abschlusspräsentation
+%   \DAbschlussPraesi: Termin Abschlusspräsentation
 %   \DDoku:         Abgabe Dokumentation inkl. Reflexion
 %   \DZeitraum:     Projektzeitraum (Kopfzeile)
 \newenvironment{kliste}%
-    {\vspace{-4pt}\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}%
+    {\vspace{-4pt}\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}%
     {\end{itemize}}
-\newcommand{\phase}[1]{\par\vspace{2pt}\noindent\textbf{#1}\par\vspace{1pt}}
+\newcommand{\phase}[1]{\par\vspace{3pt}\noindent\textbf{#1}\par\vspace{2pt}}
+\newcommand{\sQ}{(\emphColB{siehe Quellen})}
+\newcommand{\link}[1]{\href{https://#1}{\url{#1}}}
 \newcommand{\dbprojekt}
 {
 \Datum{\DZeitraum}
 
 \Aufgabe{Rahmenbedingungen}{
+\small
 \begin{kliste}
-    \item Ausarbeitung und abschließender Test einer Projektidee im 2er-Team
-    \item Erstellung von Umsetzungsplan und Datenbank in 4er-Teams (bestehend aus zwei 2er-Teams)
-    \item Entwicklung nach dem Wasserfall-Modell:  \UrlAndCode{bycs.link/inf10-wasserfall} oder \\\UrlAndCode{de.wikipedia.org/wiki/Wasserfallmodell}
-    \item Als Datenbanksoftware wird die kostenlose Online-Software \emphColB{SQLution} verwendet (auf jedem Gerät verfügbar unter: \UrlAndCode{sqlution.de}, Admin-Accounts bekommt ihr von eurer Lehrkraft, alle weiteren legt ihr selbst an).
-    \item Zusätzlich zur Arbeit im Informatik-Unterricht wird auch \emphColB{Arbeit zuhause} notwendig sein. \emphColB{Arbeitsteilung mit ähnlichem Aufwand für jede:n ist \textbf{erwünscht} und muss am Ende aufgelistet werden!}
-    \item Alle \emphColB{Abgaben auf \ValOrInputField{Artemis}{2cm}{colB}} im \href{https://www.markdownguide.org/}{Markdown-Format} (Dokumente; kann direkt in der Artemis Abgabe geschrieben werden) bzw. als ZIP-Datei (Datenbank; Download in SQLution). Bei kurzfristigen technischen Problemen mit der Abgabe bitte per BYCS-Drive freigeben.
+    \item \textbf{Teams:} Projektidee, Lastenheft und Test einer fremden Datenbank im \emphColB{2er-Team}; Pflichtenheft, Datenbank, Präsentationen und Dokumentation im \emphColB{4er-Team} (zwei 2er-Teams).
+    \item \textbf{Werkzeuge:} Vorgehen nach dem Wasserfallmodell \sQ; Datenbank in \emphColB{SQLution} \sQ{} (läuft auf jedem Gerät; Admin-Accounts von der Lehrkraft, alle weiteren legt ihr selbst an).
+    \item \textbf{Aufwand:} Auch \emphColB{Arbeit zuhause} ist nötig. \emphColB{Arbeitsteilung mit ähnlichem Aufwand für jede:n ist erwünscht} und wird am Ende aufgelistet.
+    \item \textbf{Alle Abgaben auf Artemis:}
+    \begin{kliste}
+        \item Datenbank: \emphColB{ZIP-Datei} (Download in SQLution)
+        \item Dokumente: \emphColB{Markdown in HedgeDoc} \sQ. \textbf{1.}~Gast-Notiz anlegen (Startseite rechts oben) und im Team live bearbeiten (Vorschau daneben, Bilder per Drag \& Drop). \textbf{2.}~\emphColA{Link zur Notiz} ins Dokument schreiben. \textbf{3.}~Über das Menü \emphColB{als .md-Datei herunterladen und in Artemis hochladen}.
+        \item \emphColB{Optik zählt mit:} passende Markdown-Tags, Aussehen in HedgeDoc.
+        \item Kurzfristige technische Probleme mit der Abgabe: per BYCS-Drive freigeben.
+    \end{kliste}
 \end{kliste}
 }
 
 \Aufgabe{Nutzung von KI}{
+\small
 \begin{kliste}
-    \item KI-Tools (z.\,B. Iris in Artemis) dürfen \emphColB{als Werkzeug} genutzt werden, z.\,B. zur Generierung von Testdaten oder zur Fehlersuche in SQL-Abfragen; wenn ihr euch unsicher seid, fragt eure Lehrkraft.
-    \item \emphColB{Jede Nutzung muss transparent gemacht werden:} Jedes abgegebene Dokument enthält einen Abschnitt \emphColA{KI-Nutzung} mit verwendetem Tool, Zweck und Umfang der Nutzung. Die Nutzung bei der Umsetzung der Datenbank wird in der Dokumentation festgehalten.
-    \item Ihr seid für alle Inhalte verantwortlich und müsst sie erklären können (auch in den Präsentationen).
-    \item \emphColA{Nicht deklarierte KI-Nutzung gilt als Unterschleif! Im Zweifelsfall kann ein zusätzlicher mündlicher Prüfungstermin außerhalb des Unterrichts stattfinden.}
+    \item \textbf{Erlaubt} \emphColB{als Werkzeug} (z.\,B. Iris in Artemis): Testdaten generieren, Fehler in SQL-Abfragen suchen, Markdown formatieren. Unsicher? Fragt eure Lehrkraft.
+    \item \textbf{Offenlegen} (Tool, Zweck, Umfang): Zwischenpräsentation für Analyse und Entwurf, Abschlusspräsentation für Umsetzung und Test, Dokumentation (Abschnitt \emphColA{KI-Nutzung}) für das gesamte Projekt.
+    \item \textbf{Verantwortung:} Ihr müsst alle Inhalte erklären können. Ein komplett von KI erledigtes Projekt ist eine Abgabe \emphColA{ohne Eigenleistung}.
+    \item \emphColA{Nicht deklarierte KI-Nutzung gilt als Unterschleif!} Im Zweifelsfall gibt es einen zusätzlichen mündlichen Prüfungstermin außerhalb des Unterrichts.
 \end{kliste}
 }
 
 \Aufgabe{Inhaltliche Anforderungen}{
+\small
 \begin{kliste}
-    \item Mindestens 4 inhaltlichen Tabellen (Beziehungstabellen zusätzlich); uni- und bidirektionale Beziehungen Normalform; Bonus-Punkte: Erfüllung der 3. Normalform
-    \item Auslesen von Daten durch den Nutzer (zur Erfüllung der Anforderungen) ausschließlich über SQL-Abfragen (mit Eingabefeldern oder Dropdown-Menüs).
+    \item \textbf{Tabellen:} mindestens 4 inhaltliche Tabellen (plus Beziehungstabellen); uni- und bidirektionale Beziehungen; Bonus: 3. Normalform
+    \item \textbf{Abfragen:} Nutzer lesen Daten ausschließlich über SQL-Abfragen aus (mit Eingabefeldern oder Dropdown-Menüs).
 \end{kliste}
 }
 
 
 \Aufgabe{Ablauf}{
+\small
 
-Übersicht über einzelne Projektphasen mit \emphColA{abzugebenden Produkten} und \emphColB{Abgabedatum}.
-Abgabe jeweils \emphColB{bis 23:59 Uhr am Vortag (10b: Mittwoch, 10a: Donnerstag)} der genannten Stunde; Termine mit Uhrzeit gelten genau so.
-Bitte Details zu Abgaben und Inhalten über die Abgaben hinaus in Abschnitt \ref{sec:details} beachten!
+Projektphasen mit \emphColA{Produkten} und \emphColB{Abgabedatum}. Ohne eigene Uhrzeit: Abgabe \emphColB{am genannten Mittwoch bis 23:59 Uhr} (beide Klassen). Details auf Seite~2!
 
 \vspace{0.1cm}
 
@@ -60,21 +69,21 @@ Bitte Details zu Abgaben und Inhalten über die Abgaben hinaus in Abschnitt \ref
         box/.append style={text width=3.4cm, minimum height=1.3cm},
         praesi/.style={box, fill=green!35}]
     % --- Nodes: 2er-Teams (Zeile 1) ---
-    \node[box] (a) at (0,0)    {Projektidee (\emphColA{Projekttitel})\\\emphColB{\DTitel}};
+    \node[box] (a) at (0,0)    {Projektidee\\(keine Abgabe)};
     \node[box] (c) at (4.6,0)  {Anforderungsanalyse mit \emphColA{Lastenheft}\\\emphColB{\DLastenheft}};
     \node[box] (f) at (13.8,0) {Test fremde Datenbank (\emphColA{Testprotokoll})\\\emphColB{\DTest}\\{\footnotesize DB zum eigenen Lastenheft oder zufällig zugewiesen}};
 
     % --- Nodes: 4er-Teams (Zeilen 2 und 3) ---
     \node[box] (b) at (0,-2.7)    {\emphColA{Abstimmung 1./2./3. Wahl} anhand der Lastenhefte\\\emphColB{\DAbstimmung}\\Zuordnung: \emphColB{\DZuweisung}};
     \node[box] (d) at (4.6,-2.7)  {Datenbankentwurf mit \emphColA{Pflichtenheft}\\\emphColB{\DPflichtenheft}};
-    \node[box] (e) at (9.2,-2.7)  {Umsetzung \emphColA{Datenbank}\\\emphColB{\DDatenbank}};
-    \node[praesi] (zp)   at (4.6,-4.6)  {\emphColA{Zwischenpräsentation}\\\emphColB{\DPflichtenheft}};
+    \node[box] (e) at (9.2,-2.7)  {Umsetzung \emphColA{Datenbank} + \emphColA{Bedienungs\-anleitung}\\\emphColB{\DDatenbank}};
+    \node[praesi] (zp)   at (4.6,-4.6)  {\emphColA{Zwischenpräsentation}\\PDF: \emphColB{\DPflichtenheft}\\Vortrag: \emphColB{\DZwischenPraesi}};
     \node[box]    (doku) at (13.8,-4.6) {\emphColA{Dokumentation} inkl. \emphColA{Reflexion}\\\emphColB{\DDoku}};
-    \node[praesi] (ap)   at (13.8,-2.7) {\emphColA{Abschlusspräsentation}\\\emphColB{\DAbschluss}};
+    \node[praesi] (ap)   at (13.8,-2.7) {\emphColA{Abschlusspräsentation}\\PDF: \emphColB{\DAbschluss}\\Vortrag: \emphColB{\DAbschlussPraesi}};
 
     % --- Edges ---
     \draw[arrow] (a) -- (c);
-    \draw[arrow] (a) -- (b);
+    \draw[arrow] (c) -- (b);
     \draw[arrow] (b) -- (d);
     \draw[arrow] (d) -- (e);
     \draw[arrow] (d) -- (zp);
@@ -86,10 +95,10 @@ Bitte Details zu Abgaben und Inhalten über die Abgaben hinaus in Abschnitt \ref
     % --- Background Boxes ---
     \begin{scope}[on background layer]
         \node[fit=(a) (c) (f), fill=cyan!10, inner sep=0.15cm, rounded corners] (upperbox) {};
-        \node[font=\bfseries\large, color=blue!50!black] at (9.2,0.4) {2er Teams};
+        \node[font=\bfseries\large, color=blue!50!black] at (9.2,0.4) {2er-Teams};
 
         \node[fit=(b) (d) (e) (zp) (doku) (ap), fill=green!10, inner sep=0.15cm, rounded corners] (lowerbox) {};
-        \node[font=\bfseries\large, color=green!50!black] at (0,-4.6) {4er Teams};
+        \node[font=\bfseries\large, color=green!50!black] at (0,-4.6) {4er-Teams};
     \end{scope}
 
 \end{tikzpicture}
@@ -98,66 +107,82 @@ Bitte Details zu Abgaben und Inhalten über die Abgaben hinaus in Abschnitt \ref
 \newpage
 
 \Aufgabe{Anforderung einzelner Phasen}{
-\label{sec:details}
 \small
 
-\phase{Theorieinhalte und Quizze}
-Neue Theorieinhalte können \emphColB{grundsätzlich in Quizzes abgefragt} werden. \emphColA{Auch bei Arbeitsteilung muss jede:r diese Inhalte können!} Quizze werden in der Stunde davor angekündigt. Quiz-relevant sind:
+\phase{Theorie und Quizze}
+Neue Theorie kann \emphColB{in Quizzen abgefragt} werden (Ankündigung in der Stunde davor). \emphColA{Auch bei Arbeitsteilung muss jede:r sie können!}
 \begin{kliste}
-    \item \emphColA{Wasserfallmodell}: Phasen und ihre Produkte (\UrlAndCode{bycs.link/inf10-wasserfall})
-    \item \emphColA{Anforderungen}: funktionale vs.\ nicht-funktionale Anforderungen, Lastenheft vs.\ Pflichtenheft (Material in Artemis, \UrlAndCode{de.wikipedia.org/wiki/Anforderung_(Informatik)})
-    \item \emphColA{Datenmodellierung}: Redundanz, Konsistenz, Anomalien (\UrlAndCode{bycs.link/sql_anomalien})
+    \item \emphColA{Wasserfallmodell}: Phasen und Produkte \sQ
+    \item \emphColA{Anforderungen}: funktional vs.\ nicht-funktional, Lastenheft vs.\ Pflichtenheft \sQ
+    \item \emphColA{Datenmodellierung}: Redundanz, Konsistenz, Anomalien \sQ
+    \item \emphColA{Markdown}: Vorteile und wichtigste Tags \sQ
 \end{kliste}
 
 \phase{Anforderungsanalyse (2er-Team)}
 \begin{kliste}
-    \item Zunächst Entwurf des Projekttitels, dann Ausarbeitung detaillierter Anforderungen.
-    \item Allgemeine Beschreibung des Produkts und Einsatz (\emphColA{Lastenheft})
-    \item mindestens 6 funktionale und 1 nicht-funktionale Anforderung (nummeriert im \emphColA{Lastenheft})
-    \item Am \emphColB{\DAbstimmung} stimmt ihr anhand der Lastenhefte ab, welche Themen eure 1./2./3. Wahl für die Umsetzung im 4er-Team sind.
+    \item Projektidee finden (keine Abgabe), dann Anforderungen ausarbeiten.
+    \item Einarbeitung in Möglichkeiten mit SQLution, sodass ihr die Anforderungen realistisch formulieren könnt.
+    \item \emphColA{Lastenheft}: Produkt und Einsatz; mind.\ 6 funktionale und 1 nicht-funktionale Anforderung, nummeriert \sQ
+    \item \textbf{Abstimmung} (\emphColB{\DAbstimmung}): 1./2./3. Wahl anhand der Lastenhefte
 \end{kliste}
 
 \phase{Datenbankentwurf (4er-Team)}
 \begin{kliste}
-    \item Basierend auf eurer Abstimmung wird euch am \emphColB{\DZuweisung} ein Lastenheft (keines, das jemand aus eurer Gruppe erstellt hat) zugewiesen, mit dem ihr ab sofort weiterarbeitet. Wer will, kann in den Weihnachtsferien schon am Entwurf arbeiten.
-    \item Entwurf eines Datenbankschemas als Klassendiagramm in SQLution $\rightarrow$ Klassendiagramm (\emphColA{Pflichtenheft})
-    \item Entwurf User Interface (= gewünschte Eingabefelder und Dropdown Menüs + Aufbau Ausgabetabellen der SQL-Abfragen) $\rightarrow$ Skizzen/Beschreibung (\emphColA{Pflichtenheft})
-    \item Beschreibung von Maßnahmen, um Konsistenz sicherzustellen / Anomalien zu vermeiden (\emphColA{Pflichtenheft}).
-    \item Wo möglich: Zuordnung der Inhalte zu den Anforderungen aus dem Lastenheft (\emphColA{Pflichtenheft}).
+    \item \textbf{Zuweisung} am \emphColB{\DZuweisung}: ein Lastenheft gemäß Abstimmung, nie eines aus eurer Gruppe. Start in den Ferien möglich.
+    \item \emphColA{Pflichtenheft}:
+    \begin{kliste}
+        \item Datenbankschema als Klassendiagramm (SQLution)
+        \item UI-Entwurf: Eingabefelder, Dropdown-Menüs, Aufbau der Ausgabetabellen (Skizzen/Beschreibung)
+        \item Maßnahmen für Konsistenz / gegen Anomalien
+        \item wo möglich: Bezug zu den Anforderungen des Lastenhefts
+    \end{kliste}
 \end{kliste}
 
 \phase{Umsetzung (4er-Team)}
 \begin{kliste}
-    \item Haltet euch möglichst genau ans Pflichtenheft; falls ihr etwas ändern müsst, listet es in der Dokumentation auf.
-    \item Bearbeitung möglichst arbeitsteilig (Vorsicht: in SQLution nicht gleichzeitig an der gleichen SQL-Abfrage arbeiten!).
-    \item \emphColA{Achtung: } Nach einer Änderung des Datenbankmodells muss eine neue Datenbank generiert und alle Datensätze neu eingetragen werden! Also erst gutes Daten-Design überlegen, dann umsetzen.
+    \item \emphColA{Datenbank} möglichst genau nach Pflichtenheft; Änderungen in der Dokumentation auflisten.
+    \item Arbeitsteilig arbeiten, aber in SQLution \emphColB{nie gleichzeitig} am gleichen Diagramm oder an der gleichen SQL-Abfrage!
+    \item \emphColA{Achtung:} Änderung am Datenbankmodell $\rightarrow$ DB neu generieren, alle Datensätze neu eintragen. Erst Daten-Design überlegen!
+    \item \emphColA{Bedienungsanleitung} (Abgabe mit der Datenbank, geht an die Testteams): verständlich \emphColB{ohne besondere Kenntnisse}, gut strukturiert, optisch ansprechend; funktionierende \emphColB{Logindaten} für alle Benutzeraccounts (nicht für \emph{xxx\_admin}!).
 \end{kliste}
 
 \phase{Test fremde Datenbank (2er-Team)}
 \begin{kliste}
-    \item Überprüfung einer fremden Datenbank anhand des Lastenhefts (falls eine Gruppe euer Lastenheft umgesetzt hat, bekommt ihr dieses, ansonsten ein zufälliges zugewiesen).
-    \item \emphColA{Testprotokoll}: welche Anforderung wann von wem geprüft wurde, ob die Überprüfung erfolgreich war und, wenn nicht, wieso; Gesamtbeurteilung, ob das Projekt erfolgreich umgesetzt wurde.
+    \item Fremde Datenbank anhand des Lastenhefts mit ihrer Bedienungsanleitung prüfen (eure, falls umgesetzt, sonst zufällig).
+    \item \emphColA{Testprotokoll}: \emphColB{Markdown-Tabelle} (Anforderung, Datum, geprüft von, erfolgreich?, Grund bei Fehlschlag) plus Gesamturteil.
 \end{kliste}
 
 \phase{Präsentationen (4er-Team)}
 \begin{kliste}
-    \item Dauer: \emphColB{8 Minuten $\pm$ 15 Sekunden}. Ab 8:15 Minuten wird die Präsentation \emphColA{abgebrochen}, damit alle Gruppen drankommen. Danach 2 Minuten Fragen/Feedback durch die Lehrkraft. Alle Teammitglieder präsentieren einen Teil.
-    \item \emphColA{Zwischenpräsentation} (\emphColB{\DPflichtenheft}): Projektidee (kurz), Klassendiagramm, Entwurf des User Interfaces, Maßnahmen für Konsistenz.
-    \item \emphColA{Abschlusspräsentation} (\emphColB{\DAbschluss}): Live-Demo eurer Datenbank, Änderungen gegenüber dem Pflichtenheft, Reflexion.
-    \item Die Folien sind jeweils Teil der Abgabe (Termin wie Pflichtenheft bzw. Präsentation).
+    \item \textbf{Dauer:} \emphColB{8 min $\pm$ 15 s}, ab 8:15 \emphColA{Abbruch}, damit alle drankommen; danach 2 min Fragen/Feedback der Lehrkraft.
+    \item \textbf{Alle} präsentieren etwa gleich lange. Angekündigter Leistungsnachweis, also \emphColA{attestpflichtig}; wer fehlt, bekommt einen zeitnahen \emphColA{Nachholtermin außerhalb des Unterrichts}.
+    \item \textbf{Folien als \emphColA{PDF (!)}} bis \emphColB{Mittwoch 23:59 Uhr} davor abgeben; die Lehrkraft stellt sie bereit (keine USB-Sticks o.\,Ä.).
+    \item \emphColA{Zwischenpräsentation} (\emphColB{\DZwischenPraesi}): alles Bisherige, u.\,a. Thema, Anforderungen an euch, Datenbankschema, UI-Entwurf, Konsistenz-Maßnahmen, KI-Nutzung.
+    \item \emphColA{Abschlusspräsentation} (\emphColB{\DAbschlussPraesi}): kurze Einführung ins Thema, finales Datenbankschema, Beispiel-Abfragen (Screenshots, keine Live-Demo), Herausforderungen und Lösungen, Änderungen gegenüber dem Pflichtenheft, KI-Nutzung, Fazit. Danach weiß jede:r, was ihr gemacht habt, wie es funktioniert und worauf ihr stolz seid.
 \end{kliste}
 
 \phase{Dokumentation inkl. Reflexion (4er-Team, ein Dokument)}
 \begin{kliste}
-    \item \emphColA{Dokumentation}: \emphColB{Lastenheft, Pflichtenheft, Bedienungsanleitung, finales Datenbankschema} (mit allen vorgenommenen Änderungen), \emphColB{alle SQL-Abfragen} (SQL-Code), \emphColB{KI-Nutzung}; optisch ansprechend! Feedback aus der Abschlusspräsentation kann bis \emphColB{\DDoku} eingearbeitet werden.
-    \item Abschnitt \emphColA{Reflexion} über die einzelnen Projektphasen (Schwierigkeiten, was ihr wieder so/anders machen würdet), Änderungen gegenüber dem Pflichtenheft und die erfolgte Arbeitsteilung.
+    \item \emphColA{Dokumentation}: Lastenheft, Pflichtenheft, Bedienungsanleitung, finales Datenbankschema (mit allen Änderungen), alle SQL-Abfragen (Code), KI-Nutzung. Feedback aus der Abschlusspräsentation darf rein.
+    \item \emphColA{Reflexion}: einzelne Projektphasen (Schwierigkeiten, was ihr wieder so/anders machen würdet), Testprotokoll zu eurer Datenbank, erfolgte Arbeitsteilung.
 \end{kliste}
 
 \phase{Benotung}
 \begin{kliste}
-    \item \textbf{Note 1: Anforderungsanalyse, Entwurf und Zwischenpräsentation} -- u.a. Umsetzung der Anforderungen, Qualität von Lasten- und Pflichtenheft, Zwischenpräsentation, Einhaltung des Wasserfallmodells, Konsistenz, ...
-    \item \textbf{Note 2: Endprodukt, Dokumentation, Reflexion und Abschlusspräsentation} -- u.a. Umsetzung der Anforderungen, Qualität des Softwareprodukts, Qualität von Testprotokoll und Dokumentation, Abschlusspräsentation, differenzierte Reflexion der eigenen Arbeit, Konsistenz, ...
-    \item \textbf{Engagement und Arbeitsverteilung} in der Arbeitsphase fließen \emphColB{nur im Extremfall} in die Noten ein: bei deutlichen Unterschieden innerhalb einer Gruppe (individuelle Auf- bzw. Abwertung) oder wenn eine Gruppe insgesamt außergewöhnlich gut bzw. schlecht arbeitet.
+    \item \textbf{Note 1: Anforderungsanalyse, Entwurf und Zwischenpräsentation} -- u.\,a. Umsetzung der Anforderungen, Qualität von Lasten- und Pflichtenheft, Zwischenpräsentation, Einhaltung des Wasserfallmodells, Konsistenz, \dots
+    \item \textbf{Note 2: Endprodukt, Dokumentation, Reflexion und Abschlusspräsentation} -- u.\,a. Umsetzung der Anforderungen, Qualität des Softwareprodukts, Qualität von Bedienungsanleitung, Testprotokoll und Dokumentation, Abschlusspräsentation, differenzierte Reflexion der eigenen Arbeit, Konsistenz, \dots
+    \item \textbf{Engagement und Arbeitsverteilung} fließen \emphColB{nur im Extremfall} in die Noten ein: bei deutlichen Unterschieden innerhalb einer Gruppe (individuelle Auf- bzw. Abwertung) oder wenn die ganze Gruppe extrem gut bzw. schlecht arbeitet.
 \end{kliste}
-}
+
+\phase{Quellen + Werkzeuge}
+{\footnotesize
+\textbf{Wasserfallmodell:} \link{bycs.link/inf10-wasserfall} oder \link{de.wikipedia.org/wiki/Wasserfallmodell};\quad
+\textbf{Anforderungen:} \link{bycs.link/anforderungen} (S.\,9 quiz-relevant; S.\,10 nicht quiz-relevant, aber hilfreich fürs Lastenheft), \link{de.wikipedia.org/wiki/Anforderung_(Informatik)};\quad
+\textbf{Redundanz, Konsistenz, Anomalien:} \link{bycs.link/sql_anomalien};\quad
+\textbf{Markdown:} \link{markdownguide.org/getting-started};\quad
+\textbf{SQLution:} \link{sqlution.de};\quad
+\textbf{HedgeDoc:} \link{md.ha.si}\par}
+% verhindert leere 3. Seite, wenn Seite 2 exakt voll ist
+\vspace{-1cm}
+}%
 }
